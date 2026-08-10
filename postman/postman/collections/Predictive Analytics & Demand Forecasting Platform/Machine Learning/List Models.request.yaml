@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/models?dataset_id=5160"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  dataset_id: "5160"
+settings: {}
+examples: ./.resources/List Models.resources/examples
+order: 2000

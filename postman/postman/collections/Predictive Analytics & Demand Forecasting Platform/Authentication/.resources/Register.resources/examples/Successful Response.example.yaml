@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/auth/register"
+  method: POST
+  headers:
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "full_name": "string",
+        "email": "O907ucEmszM0Ghf@mZMGabOuHdXYluc.fcws",
+        "password": "string",
+        "role": "analyst"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 7484,
+        "full_name": "string",
+        "email": "5Rtdqwtc77VlU9s@GIwINCJxkgbcMYZTpxQqtt.nfp",
+        "role": "analyst",
+        "is_active": true,
+        "created_at": "1966-07-01T03:22:59.913Z"
+      }
+order: 1000

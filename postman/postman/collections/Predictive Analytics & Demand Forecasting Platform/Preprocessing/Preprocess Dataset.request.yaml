@@ -1,0 +1,38 @@
+$kind: http-request
+url: "{{baseUrl}}/api/datasets/:dataset_id/preprocess"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: dataset_id
+    value: "{{dataset_id}}"
+    description: "(Required) "
+body:
+  type: json
+  content: |-
+    {
+      "missing_values": {
+        "enabled": true,
+        "strategy": "mean"
+      },
+      "outliers": {
+        "enabled": false,
+        "method": "iqr",
+        "action": "flag"
+      },
+      "encoding": {
+        "enabled": false,
+        "strategy": "label"
+      },
+      "scaling": {
+        "enabled": false,
+        "strategy": "standard"
+      },
+      "feature_selection": {
+        "enabled": false
+      }
+    }
+settings: {}
+examples: ./.resources/Preprocess Dataset.resources/examples
+order: 1000

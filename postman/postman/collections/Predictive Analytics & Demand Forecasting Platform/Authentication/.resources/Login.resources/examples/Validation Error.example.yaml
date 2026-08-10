@@ -1,0 +1,56 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/auth/login"
+  method: POST
+  headers:
+    Accept: application/json
+  body:
+    type: urlencoded
+    content:
+      - key: username
+        value: string
+        description: "(Required) "
+      - key: password
+        value: string
+        description: "(Required) "
+      - key: grant_type
+        value: password
+      - key: scope
+        value: ""
+      - key: client_id
+        value: string
+      - key: client_secret
+        value: string
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity (WebDAV) (RFC 4918)
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "detail": [
+          {
+            "loc": [
+              "string",
+              "string"
+            ],
+            "msg": "string",
+            "type": "string",
+            "input": {},
+            "ctx": {}
+          },
+          {
+            "loc": [
+              "string",
+              "string"
+            ],
+            "msg": "string",
+            "type": "string",
+            "input": {},
+            "ctx": {}
+          }
+        ]
+      }
+order: 2000

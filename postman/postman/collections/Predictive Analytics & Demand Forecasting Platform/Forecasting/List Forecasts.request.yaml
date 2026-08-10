@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/forecasts?model_id=9933"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  model_id: "9933"
+settings: {}
+examples: ./.resources/List Forecasts.resources/examples
+order: 2000

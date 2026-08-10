@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/anomalies/:anomaly_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: anomaly_id
+    value: "{{anomaly_id}}"
+    description: "(Required) "
+settings: {}
+examples: ./.resources/Get Anomaly Run.resources/examples
+order: 3000

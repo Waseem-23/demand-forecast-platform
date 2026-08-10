@@ -1,0 +1,74 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/datasets/:dataset_id/eda/summary"
+  method: GET
+  headers:
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+    - key: Accept
+      value: application/json
+  pathVariables:
+    - key: dataset_id
+      value: "5160"
+      description: "(Required) "
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "dataset_id": 2834,
+        "total_rows": 1836,
+        "total_columns": 1924,
+        "numeric_columns": [
+          "string",
+          "string"
+        ],
+        "categorical_columns": [
+          "string",
+          "string"
+        ],
+        "datetime_columns": [
+          "string",
+          "string"
+        ],
+        "column_stats": [
+          {
+            "column": "string",
+            "dtype": "string",
+            "count": 9397,
+            "missing": 4478,
+            "mean": 2838.8516015377572,
+            "std": 9587.545321192232,
+            "min": 5915.99781121984,
+            "q25": 7063.851938479193,
+            "median": 4112.188764685261,
+            "q75": 5754.579592789058,
+            "max": 6496.099349190698,
+            "unique_values": 5857,
+            "top_value": "string",
+            "top_value_freq": 2779
+          },
+          {
+            "column": "string",
+            "dtype": "string",
+            "count": 9411,
+            "missing": 5169,
+            "mean": 5936.607279674804,
+            "std": 3218.383442056099,
+            "min": 5597.463042118613,
+            "q25": 6368.562854468025,
+            "median": 3039.878114714234,
+            "q75": 355.6754202435397,
+            "max": 5071.682239633741,
+            "unique_values": 6731,
+            "top_value": "string",
+            "top_value_freq": 4853
+          }
+        ]
+      }
+order: 1000

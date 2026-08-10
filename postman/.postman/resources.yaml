@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: c393b9e9-5307-4287-82f4-c62e7f75c070
+
+cloudResources:
+  collections:
+    ../postman/collections/Predictive Analytics & Demand Forecasting Platform: ca9058ef-47b0-4d80-8b68-7d86d6cf6aeb
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

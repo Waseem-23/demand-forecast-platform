@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/models/:model_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: model_id
+    value: "{{model_id}}"
+    description: "(Required) "
+settings: {}
+examples: ./.resources/Get Model.resources/examples
+order: 3000

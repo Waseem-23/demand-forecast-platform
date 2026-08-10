@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/dashboard/activity?page=1&page_size=20"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  page: "1"
+  page_size: "20"
+settings: {}
+examples: ./.resources/Dashboard Activity.resources/examples
+order: 2000

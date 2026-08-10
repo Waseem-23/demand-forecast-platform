@@ -1,0 +1,15 @@
+$kind: collection
+description: End-to-end ML platform for demand forecasting, trend detection, anomaly detection, and business insights.
+variables:
+  baseUrl: http://127.0.0.1:8000
+  access_token: ""
+  dataset_id: ""
+  model_id: ""
+  forecast_id: ""
+  anomaly_id: ""
+auth:
+  - id: 93392a35-f3f5-426b-9e26-4a903a261d63
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{access_token}}"

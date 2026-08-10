@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/datasets?page=1&page_size=10"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  page: "1"
+  page_size: "10"
+settings: {}
+examples: ./.resources/List Datasets.resources/examples
+order: 2000

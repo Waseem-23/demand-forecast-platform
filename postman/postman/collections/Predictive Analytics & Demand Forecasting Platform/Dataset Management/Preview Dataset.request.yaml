@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/datasets/:dataset_id/preview?rows=10"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  rows: "10"
+pathVariables:
+  - key: dataset_id
+    value: "{{dataset_id}}"
+    description: "(Required) "
+settings: {}
+examples: ./.resources/Preview Dataset.resources/examples
+order: 3000

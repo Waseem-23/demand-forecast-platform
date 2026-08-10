@@ -1,0 +1,44 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/auth/login"
+  method: POST
+  headers:
+    Accept: application/json
+  body:
+    type: urlencoded
+    content:
+      - key: username
+        value: string
+        description: "(Required) "
+      - key: password
+        value: string
+        description: "(Required) "
+      - key: grant_type
+        value: password
+      - key: scope
+        value: ""
+      - key: client_id
+        value: string
+      - key: client_secret
+        value: string
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "access_token": "string",
+        "user": {
+          "id": 1694,
+          "full_name": "string",
+          "email": "X7m5-b-e@onM.uqhb",
+          "role": "analyst",
+          "is_active": false,
+          "created_at": "1957-09-15T08:52:58.884Z"
+        },
+        "token_type": "bearer"
+      }
+order: 1000

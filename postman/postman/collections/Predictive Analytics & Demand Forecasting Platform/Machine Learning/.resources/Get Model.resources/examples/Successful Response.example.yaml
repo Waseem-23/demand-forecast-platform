@@ -1,0 +1,46 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/models/:model_id"
+  method: GET
+  headers:
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+    - key: Accept
+      value: application/json
+  pathVariables:
+    - key: model_id
+      value: "9933"
+      description: "(Required) "
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 6980,
+        "name": "string",
+        "algorithm": "string",
+        "dataset_id": 7746,
+        "target_column": "string",
+        "version": 6250,
+        "is_best_model": false,
+        "created_at": "2025-10-28T06:20:13.554Z",
+        "mae": 188.56972562622641,
+        "mse": 5728.781632453605,
+        "rmse": 9774.568096185765,
+        "r2_score": 373.1075396721306,
+        "feature_importance": {
+          "key_0": 8504.418958223894,
+          "key_1": 7645.732437955128,
+          "key_2": 7846.585988173216
+        },
+        "hyperparameters": {
+          "key_0": 2655
+        },
+        "training_time_seconds": 4502.338024274241
+      }
+order: 1000

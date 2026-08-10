@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/datasets/:dataset_id/eda/distribution?bins=8"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  bins: "8"
+pathVariables:
+  - key: dataset_id
+    value: "{{dataset_id}}"
+    description: "(Required) "
+settings: {}
+examples: ./.resources/Get Feature Distribution.resources/examples
+order: 3000

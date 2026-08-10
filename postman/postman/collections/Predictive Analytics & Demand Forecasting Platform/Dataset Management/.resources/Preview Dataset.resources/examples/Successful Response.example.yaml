@@ -1,0 +1,55 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/datasets/:dataset_id/preview?rows=10"
+  method: GET
+  headers:
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+    - key: Accept
+      value: application/json
+  queryParams:
+    rows: "10"
+  pathVariables:
+    - key: dataset_id
+      value: "5160"
+      description: "(Required) "
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "dataset_id": 8707,
+        "name": "string",
+        "columns": [
+          "string",
+          "string"
+        ],
+        "dtypes": {
+          "key_0": "string",
+          "key_1": "string",
+          "key_2": "string"
+        },
+        "total_rows": 4324,
+        "total_columns": 3803,
+        "preview_rows": [
+          {
+            "key_0": true
+          },
+          {
+            "key_0": "string",
+            "key_1": 5293.904501599591
+          }
+        ],
+        "missing_values_summary": {
+          "key_0": 8123,
+          "key_1": 3755,
+          "key_2": 3385
+        },
+        "duplicate_rows_count": 3401
+      }
+order: 1000

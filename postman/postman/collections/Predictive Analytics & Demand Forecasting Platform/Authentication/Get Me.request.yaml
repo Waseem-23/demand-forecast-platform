@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/me"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Get Me.resources/examples
+order: 3000

@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/datasets/:dataset_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: dataset_id
+    value: "{{dataset_id}}"
+    description: "(Required) "
+settings: {}
+examples: ./.resources/Get Dataset.resources/examples
+order: 4000

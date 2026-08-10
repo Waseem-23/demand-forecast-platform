@@ -1,0 +1,86 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/datasets/:dataset_id/train"
+  method: POST
+  headers:
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+    - key: Accept
+      value: application/json
+  pathVariables:
+    - key: dataset_id
+      value: "5160"
+      description: "(Required) "
+  body:
+    type: json
+    content: |-
+      {
+        "target_column": "string",
+        "feature_columns": [
+          "string",
+          "string"
+        ],
+        "algorithms": [
+          "gradient_boosting",
+          "random_forest"
+        ],
+        "test_size": 0.2,
+        "tune_hyperparameters": false
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "dataset_id": 1022,
+        "target_column": "string",
+        "feature_columns": [
+          "string",
+          "string"
+        ],
+        "train_rows": 2413,
+        "test_rows": 933,
+        "models": [
+          {
+            "algorithm": "string",
+            "mae": 3435.640561484956,
+            "mse": 5742.647509970855,
+            "rmse": 9409.06392378038,
+            "r2_score": 6541.911206624831,
+            "training_time_seconds": 4448.752848910349,
+            "feature_importance": {
+              "key_0": 3887.0713104623665,
+              "key_1": 7958.774977039669,
+              "key_2": 8197.487153021468,
+              "key_3": 5298.211109387751
+            },
+            "best_params": {
+              "key_0": "string",
+              "key_1": "string"
+            }
+          },
+          {
+            "algorithm": "string",
+            "mae": 1974.1296305249368,
+            "mse": 6941.663886948395,
+            "rmse": 3543.6615730269928,
+            "r2_score": 9226.167631222937,
+            "training_time_seconds": 9214.265342061148,
+            "feature_importance": {
+              "key_0": 4555.718842184901
+            },
+            "best_params": {
+              "key_0": "string",
+              "key_1": "string"
+            }
+          }
+        ],
+        "best_model": "string",
+        "best_model_id": 4022
+      }
+order: 1000

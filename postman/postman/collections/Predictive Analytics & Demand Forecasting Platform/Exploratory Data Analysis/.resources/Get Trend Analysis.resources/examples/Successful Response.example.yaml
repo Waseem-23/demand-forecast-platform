@@ -1,0 +1,87 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/datasets/:dataset_id/eda/trends?date_column=string"
+  method: GET
+  headers:
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+    - key: Accept
+      value: application/json
+  queryParams:
+    date_column: string
+  pathVariables:
+    - key: dataset_id
+      value: "5160"
+      description: "(Required) "
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "dataset_id": 1892,
+        "date_column": "string",
+        "trends": [
+          {
+            "metric_column": "string",
+            "points": [
+              {
+                "period": "string",
+                "value": 9742.78396698954
+              },
+              {
+                "period": "string",
+                "value": 5941.808909268225
+              }
+            ]
+          },
+          {
+            "metric_column": "string",
+            "points": [
+              {
+                "period": "string",
+                "value": 140.32043046846354
+              },
+              {
+                "period": "string",
+                "value": 3410.959695160314
+              }
+            ]
+          }
+        ],
+        "seasonal_patterns": [
+          {
+            "group_by": "string",
+            "metric_column": "string",
+            "points": [
+              {
+                "period": "string",
+                "value": 5390.798139982265
+              },
+              {
+                "period": "string",
+                "value": 6436.140975282041
+              }
+            ]
+          },
+          {
+            "group_by": "string",
+            "metric_column": "string",
+            "points": [
+              {
+                "period": "string",
+                "value": 7752.821948496588
+              },
+              {
+                "period": "string",
+                "value": 6558.444600776312
+              }
+            ]
+          }
+        ]
+      }
+order: 1000

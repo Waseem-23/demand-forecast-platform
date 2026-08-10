@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/datasets/:dataset_id/eda/correlation"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: dataset_id
+    value: "{{dataset_id}}"
+    description: "(Required) "
+settings: {}
+examples: ./.resources/Get Correlation Matrix.resources/examples
+order: 2000

@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/datasets/:dataset_id/eda/summary"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: dataset_id
+    value: "{{dataset_id}}"
+    description: "(Required) "
+settings: {}
+examples: ./.resources/Get Data Summary.resources/examples
+order: 1000

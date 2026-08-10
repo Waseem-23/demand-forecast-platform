@@ -1,0 +1,54 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/datasets/:dataset_id/eda/correlation"
+  method: GET
+  headers:
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+    - key: Accept
+      value: application/json
+  pathVariables:
+    - key: dataset_id
+      value: "5160"
+      description: "(Required) "
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "dataset_id": 5649,
+        "columns": [
+          "string",
+          "string"
+        ],
+        "matrix": {
+          "key_0": {
+            "key_0": 1437.6773688321664,
+            "key_1": 3731.4672677175386,
+            "key_2": 6996.05836261203,
+            "key_3": 4354.717172000537,
+            "key_4": 9291.589877387507
+          }
+        },
+        "strongest_pairs": [
+          {
+            "key_0": "string",
+            "key_1": "string",
+            "key_2": false,
+            "key_3": 7171,
+            "key_4": 4328.535846528712
+          },
+          {
+            "key_0": 669.2111795266609,
+            "key_1": "string",
+            "key_2": 1556.432984492906,
+            "key_3": 5196
+          }
+        ]
+      }
+order: 1000

@@ -1,0 +1,37 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/models/:model_id/predict"
+  method: POST
+  headers:
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+    - key: Accept
+      value: application/json
+  pathVariables:
+    - key: model_id
+      value: "9933"
+      description: "(Required) "
+  body:
+    type: json
+    content: |-
+      {
+        "features": {
+          "key_0": "string",
+          "key_1": "string"
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "model_id": 8700,
+        "algorithm": "string",
+        "prediction": 2516.2706834946457
+      }
+order: 1000

@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/datasets/upload"
+  method: POST
+  headers:
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+    - key: Accept
+      value: application/json
+  body:
+    type: formdata
+    content:
+      - type: text
+        key: file
+        value: string
+        description: "(Required) "
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 3846,
+        "name": "string",
+        "file_type": "string",
+        "version": 9195,
+        "rows_count": 1717,
+        "columns_count": 5736,
+        "duplicate_rows_count": 7382,
+        "owner_id": 3645,
+        "created_at": "2009-02-20T15:24:45.573Z",
+        "missing_values_summary": {
+          "key_0": true,
+          "key_1": false,
+          "key_2": 8447.10557413425
+        }
+      }
+order: 1000

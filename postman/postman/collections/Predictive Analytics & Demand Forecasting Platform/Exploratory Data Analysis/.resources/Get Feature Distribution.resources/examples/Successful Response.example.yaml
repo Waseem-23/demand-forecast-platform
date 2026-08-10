@@ -1,0 +1,58 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/datasets/:dataset_id/eda/distribution?bins=8"
+  method: GET
+  headers:
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+    - key: Accept
+      value: application/json
+  queryParams:
+    bins: "8"
+  pathVariables:
+    - key: dataset_id
+      value: "5160"
+      description: "(Required) "
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "dataset_id": 3348,
+        "distributions": [
+          {
+            "column": "string",
+            "type": "string",
+            "buckets": [
+              {
+                "range": "string",
+                "count": 5600
+              },
+              {
+                "range": "string",
+                "count": 2486
+              }
+            ]
+          },
+          {
+            "column": "string",
+            "type": "string",
+            "buckets": [
+              {
+                "range": "string",
+                "count": 7811
+              },
+              {
+                "range": "string",
+                "count": 4976
+              }
+            ]
+          }
+        ]
+      }
+order: 1000

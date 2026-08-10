@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/forecasts/:forecast_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: forecast_id
+    value: "{{forecast_id}}"
+    description: "(Required) "
+settings: {}
+examples: ./.resources/Get Forecast.resources/examples
+order: 3000

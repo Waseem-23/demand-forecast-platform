@@ -1,0 +1,41 @@
+$kind: http-request
+url: "{{baseUrl}}/api/datasets/:dataset_id/train"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: dataset_id
+    value: "{{dataset_id}}"
+    description: "(Required) "
+body:
+  type: json
+  content: |-
+    {
+      "target_column": "revenue",
+      "feature_columns": [
+        "product",
+        "category",
+        "region",
+        "units_sold",
+        "price"
+      ],
+      "algorithms": [
+        "decision_tree",
+        "xgboost"
+      ],
+      "test_size": 0.2,
+      "tune_hyperparameters": false
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const data = pm.response.json();
+      if (data.best_model_id) {
+          pm.collectionVariables.set('model_id', data.best_model_id);
+          console.log('Saved model_id =', data.best_model_id);
+      }
+    language: text/javascript
+settings: {}
+examples: ./.resources/Train Models.resources/examples
+order: 1000

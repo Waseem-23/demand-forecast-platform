@@ -1,0 +1,47 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/datasets/:dataset_id/anomalies"
+  method: GET
+  headers:
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+    - key: Accept
+      value: application/json
+  pathVariables:
+    - key: dataset_id
+      value: "5160"
+      description: "(Required) "
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 7962,
+          "dataset_id": 525,
+          "method": "string",
+          "columns_used": [
+            "string",
+            "string"
+          ],
+          "anomalies_count": 5976,
+          "created_at": "1956-03-20T02:28:12.103Z"
+        },
+        {
+          "id": 4524,
+          "dataset_id": 9984,
+          "method": "string",
+          "columns_used": [
+            "string",
+            "string"
+          ],
+          "anomalies_count": 3517,
+          "created_at": "1949-09-22T17:07:29.405Z"
+        }
+      ]
+order: 1000

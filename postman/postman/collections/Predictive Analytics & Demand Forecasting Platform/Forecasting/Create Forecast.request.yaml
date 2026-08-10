@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/api/models/:model_id/forecast"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: model_id
+    value: "{{model_id}}"
+    description: "(Required) "
+body:
+  type: json
+  content: |-
+    {
+      "horizon_days": 30,
+      "date_column": "date",
+      "filters": {}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const data = pm.response.json();
+      if (data.id) {
+          pm.collectionVariables.set('forecast_id', data.id);
+          console.log('Saved forecast_id =', data.id);
+      }
+    language: text/javascript
+settings: {}
+examples: ./.resources/Create Forecast.resources/examples
+order: 1000

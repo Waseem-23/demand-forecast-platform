@@ -1,0 +1,49 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/datasets?page=1&page_size=10"
+  method: GET
+  headers:
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+    - key: Accept
+      value: application/json
+  queryParams:
+    page: "1"
+    page_size: "10"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "total": 7080,
+        "page": 8244,
+        "page_size": 8102,
+        "items": [
+          {
+            "id": 4074,
+            "name": "string",
+            "file_type": "string",
+            "version": 8794,
+            "rows_count": 9330,
+            "columns_count": 6962,
+            "duplicate_rows_count": 7594,
+            "created_at": "2005-11-06T06:46:54.009Z"
+          },
+          {
+            "id": 1272,
+            "name": "string",
+            "file_type": "string",
+            "version": 8788,
+            "rows_count": 4401,
+            "columns_count": 7611,
+            "duplicate_rows_count": 8203,
+            "created_at": "1995-10-21T13:15:22.106Z"
+          }
+        ]
+      }
+order: 1000

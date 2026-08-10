@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/datasets/:dataset_id/anomalies"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: dataset_id
+    value: "{{dataset_id}}"
+    description: "(Required) "
+settings: {}
+examples: ./.resources/List Anomaly Runs.resources/examples
+order: 2000

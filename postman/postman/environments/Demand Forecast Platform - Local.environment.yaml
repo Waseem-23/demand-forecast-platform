@@ -1,0 +1,14 @@
+name: Demand Forecast Platform - Local
+values:
+  - key: baseUrl
+    value: 'http://127.0.0.1:8000'
+  - key: access_token
+    value: ''
+  - key: dataset_id
+    value: ''
+  - key: model_id
+    value: ''
+  - key: forecast_id
+    value: ''
+  - key: anomaly_id
+    value: ''

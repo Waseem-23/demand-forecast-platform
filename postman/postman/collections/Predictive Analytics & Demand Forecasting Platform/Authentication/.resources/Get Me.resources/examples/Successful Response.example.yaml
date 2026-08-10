@@ -1,0 +1,27 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/auth/me"
+  method: GET
+  headers:
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+    - key: Accept
+      value: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 7484,
+        "full_name": "string",
+        "email": "5Rtdqwtc77VlU9s@GIwINCJxkgbcMYZTpxQqtt.nfp",
+        "role": "analyst",
+        "is_active": true,
+        "created_at": "1966-07-01T03:22:59.913Z"
+      }
+order: 1000

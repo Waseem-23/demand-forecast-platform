@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/api/datasets/:dataset_id/eda/trends?date_column=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: date_column
+    value: string
+    description: Name of the date column. Auto-detected if omitted.
+pathVariables:
+  - key: dataset_id
+    value: "{{dataset_id}}"
+    description: "(Required) "
+settings: {}
+examples: ./.resources/Get Trend Analysis.resources/examples
+order: 4000

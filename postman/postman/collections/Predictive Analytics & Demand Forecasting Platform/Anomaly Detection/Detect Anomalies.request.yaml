@@ -1,0 +1,35 @@
+$kind: http-request
+url: "{{baseUrl}}/api/datasets/:dataset_id/detect-anomalies"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: dataset_id
+    value: "{{dataset_id}}"
+    description: "(Required) "
+body:
+  type: json
+  content: |-
+    {
+      "columns": [
+        "units_sold",
+        "price",
+        "revenue"
+      ],
+      "method": "isolation_forest",
+      "contamination": 0.05,
+      "threshold": 3
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const data = pm.response.json();
+      if (data.id) {
+          pm.collectionVariables.set('anomaly_id', data.id);
+          console.log('Saved anomaly_id =', data.id);
+      }
+    language: text/javascript
+settings: {}
+examples: ./.resources/Detect Anomalies.resources/examples
+order: 1000

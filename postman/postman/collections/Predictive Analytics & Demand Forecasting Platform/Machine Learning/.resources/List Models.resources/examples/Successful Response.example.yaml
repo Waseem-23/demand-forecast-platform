@@ -1,0 +1,66 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/models?dataset_id=5160"
+  method: GET
+  headers:
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+    - key: Accept
+      value: application/json
+  queryParams:
+    dataset_id: "5160"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 9129,
+          "name": "string",
+          "algorithm": "string",
+          "dataset_id": 9126,
+          "target_column": "string",
+          "version": 4511,
+          "is_best_model": true,
+          "created_at": "2002-09-15T06:17:50.049Z",
+          "mae": 4004.914983142487,
+          "mse": 1597.1671799903397,
+          "rmse": 6409.830387909554,
+          "r2_score": 9515.42601817607,
+          "feature_importance": {
+            "key_0": 9473.428487628897
+          },
+          "hyperparameters": {
+            "key_0": 5619.973508272648
+          },
+          "training_time_seconds": 9697.165221782667
+        },
+        {
+          "id": 6554,
+          "name": "string",
+          "algorithm": "string",
+          "dataset_id": 6330,
+          "target_column": "string",
+          "version": 265,
+          "is_best_model": false,
+          "created_at": "1994-03-31T07:28:13.777Z",
+          "mae": 6411.649158990526,
+          "mse": 8877.934043982279,
+          "rmse": 171.39024295116155,
+          "r2_score": 1165.9834849158046,
+          "feature_importance": {
+            "key_0": 3114.8919715475954
+          },
+          "hyperparameters": {
+            "key_0": 8974.091235897034,
+            "key_1": 6011
+          },
+          "training_time_seconds": 8898.988745538123
+        }
+      ]
+order: 1000

@@ -1,0 +1,68 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/forecasts/:forecast_id"
+  method: GET
+  headers:
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+    - key: Accept
+      value: application/json
+  pathVariables:
+    - key: forecast_id
+      value: "6685"
+      description: "(Required) "
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 6027,
+        "model_id": 6104,
+        "dataset_id": 2848,
+        "algorithm": "string",
+        "target_column": "string",
+        "date_column": "string",
+        "horizon_days": 4955,
+        "created_at": "1960-01-14T03:40:40.931Z",
+        "aggregation": {
+          "applied": true,
+          "rows_before": 343,
+          "rows_after": 551,
+          "segments_forecast": 1
+        },
+        "historical": [
+          {
+            "date": "string",
+            "actual_value": 9720.6938378048
+          },
+          {
+            "date": "string",
+            "actual_value": 1268.0946195152765
+          }
+        ],
+        "forecast": [
+          {
+            "date": "string",
+            "predicted_value": 9584.207908267173,
+            "lower_bound": 1054.2341141884815,
+            "upper_bound": 7033.27402151736
+          },
+          {
+            "date": "string",
+            "predicted_value": 5922.907661481482,
+            "lower_bound": 4993.942699363718,
+            "upper_bound": 1670.8902392218538
+          }
+        ],
+        "filters": {
+          "key_0": "string",
+          "key_1": "string",
+          "key_2": "string"
+        }
+      }
+order: 1000

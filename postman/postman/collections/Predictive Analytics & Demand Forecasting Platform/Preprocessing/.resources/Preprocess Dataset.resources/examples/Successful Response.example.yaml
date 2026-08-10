@@ -1,0 +1,78 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/datasets/:dataset_id/preprocess"
+  method: POST
+  headers:
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+    - key: Accept
+      value: application/json
+  pathVariables:
+    - key: dataset_id
+      value: "5160"
+      description: "(Required) "
+  body:
+    type: json
+    content: |-
+      {
+        "missing_values": {
+          "enabled": true,
+          "strategy": "mean"
+        },
+        "outliers": {
+          "enabled": false,
+          "method": "iqr",
+          "action": "flag"
+        },
+        "encoding": {
+          "enabled": false,
+          "strategy": "label"
+        },
+        "scaling": {
+          "enabled": false,
+          "strategy": "standard"
+        },
+        "feature_selection": {
+          "enabled": false
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "new_dataset_id": 5675,
+        "name": "string",
+        "version": 8062,
+        "rows_before": 4928,
+        "rows_after": 6858,
+        "columns_before": [
+          "string",
+          "string"
+        ],
+        "columns_after": [
+          "string",
+          "string"
+        ],
+        "steps_applied": [
+          "string",
+          "string"
+        ],
+        "outliers_detected": {
+          "key_0": 9520
+        },
+        "preview_rows": [
+          {
+            "key_0": 3497
+          },
+          {
+            "key_0": false
+          }
+        ]
+      }
+order: 1000
